@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #e8dfd4;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display-heavy {
+  font-family: 'Archivo Black', 'Barlow Condensed', Impact, sans-serif;
+}
+
+.font-condensed-hud {
+  font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Beveled charcoal console panel matching industrial arcade identity */
+.arcade-panel-dark {
+  background: linear-gradient(180deg, #25252d 0%, #15151a 100%);
+  border: 2px solid #3f3f4b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 14px 36px rgba(24, 18, 14, 0.34),
+    0 4px 0 #0a0a0e;
+}
+
+.arcade-console-card {
+  background: linear-gradient(155deg, rgba(38, 37, 44, 0.98) 0%, rgba(20, 19, 24, 0.99) 100%);
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+/* Chamfered polygon button shape */
+.chamfer-clip {
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+}
+
+.chamfer-clip-sm {
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+.orange-cta-surface {
+  background: linear-gradient(180deg, #ff812b 0%, #ff4d0a 56%, #cf3400 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 208, 0.55),
+    inset 0 -2px 0 rgba(110, 22, 0, 0.6),
+    0 10px 26px rgba(255, 77, 10, 0.42);
+}
+
+.orange-cta-surface:hover {
+  background: linear-gradient(180deg, #ff9244 0%, #ff5c1c 56%, #e03c04 100%);
+}
+
+.dark-cta-surface {
+  background: linear-gradient(180deg, #2d2d37 0%, #17171d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 16px rgba(18, 14, 12, 0.28);
+}
+
+.dark-cta-surface:hover {
+  background: linear-gradient(180deg, #373743 0%, #202028 100%);
+}
+
+/* Warm ivory studio edge veil used softly behind sub-menus (no dark neon/purple) */
+.menu-ivory-veil {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 48%,
+    rgba(237, 229, 220, 0.78) 0%,
+    rgba(232, 223, 212, 0.88) 70%,
+    rgba(218, 206, 194, 0.94) 100%
+  );
+}
+
+/* Subtle warm vignette on the Home screen keeping the center 3D hero bright & clear */
+.home-studio-frame {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 222, 210, 0.36) 0%,
+    rgba(232, 222, 210, 0) 18%,
+    rgba(232, 222, 210, 0) 64%,
+    rgba(230, 220, 208, 0.62) 100%
+  );
+}
+
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 90, 20, 0.92) 0px,
+    rgba(255, 90, 20, 0.92) 7px,
+    transparent 7px,
+    transparent 14px
+  );
+}
+
+.studio-heading-ink {
+  color: #1a191f;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.arcade-stroke-orange {
+  color: #ff4d18;
+  text-shadow:
+    -2px -2px 0 #141414,
+     2px -2px 0 #141414,
+    -2px  2px 0 #141414,
+     2px  2px 0 #141414,
+     0px  4px 0 #141414;
+}
+
+.arcade-callout-text {
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 #141414,
+     2px -2px 0 #141414,
+    -2px  2px 0 #141414,
+     2px  2px 0 #141414,
+     3px  4px 0 #141414;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-220px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+.animate-slow-spin-rev {
+  animation: slowSpinReverse 26s linear infinite;
+}
+
+.animate-ember-float {
+  animation: emberFloat linear infinite;
+}
+
+@keyframes sentenceProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-sentence-timer {
+  transform-origin: left center;
+  animation: sentenceProgress 1.15s linear forwards;
+}
